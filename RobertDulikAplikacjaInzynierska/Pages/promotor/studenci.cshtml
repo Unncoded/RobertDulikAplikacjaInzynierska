@@ -1,0 +1,13 @@
+﻿@page
+@model RobertDulikAplikacjaInzynierska.Pages.promotor.studenciModel
+@{
+}
+
+@foreach (var student in Model.Studenci)
+{
+	<div>
+		<p>@student.Imie @student.Nazwisko</p>
+		<p>Numer indeksu: @student.Indeks</p>
+		<p>Email: @student.Mail</p>
+	</div>
+}

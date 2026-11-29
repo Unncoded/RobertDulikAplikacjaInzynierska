@@ -11,11 +11,11 @@ public class ApplicationDbContext : DbContext
     {
     }
 
-    public DbSet<Promotor> Promotorzy => Set<Promotor>();
-    public DbSet<Student> Studenci => Set<Student>();
-    public DbSet<Praca> Prace => Set<Praca>();
-    public DbSet<WersjaPracy> WersjePracy => Set<WersjaPracy>();
-    public DbSet<Komentarz> Komentarze => Set<Komentarz>();
+    public DbSet<Promotor> Promotorzy { get; set; }
+    public DbSet<Student> Studenci { get; set; }
+    public DbSet<Praca> Prace { get; set; }
+    public DbSet<WersjaPracy> WersjePracy { get; set; }
+    public DbSet<Komentarz> Komentarze { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -23,8 +23,8 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Student)
-            .WithMany(s => s.Prace)
-            .HasForeignKey(p => p.IndeksStudenta);
+            .WithOne(s => s.Praca)
+            .HasForeignKey<Praca>(p => p.IndeksStudenta);
 
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Promotor)

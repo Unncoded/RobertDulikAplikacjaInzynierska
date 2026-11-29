@@ -8,13 +8,11 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
 
         [Required]
         public string Imie { get; set; } = string.Empty;
-
-        [Required]
-        public string Nazwisko { get; set; } = string.Empty;
+        public string? Nazwisko { get; set; }
 
         public string? Mail { get; set; }
 
-        public ICollection<Praca> Prace { get; set; }
-            = new List<Praca>();
+        public string? TytulPracy { get; set; }
+        public Praca? Praca { get; set; }
     }
 }

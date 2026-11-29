@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace RobertDulikAplikacjaInzynierska.Pages.promotor
 {
-    public class IndexModel : PageModel
+    public class daneModel : PageModel
     {
         public void OnGet()
         {

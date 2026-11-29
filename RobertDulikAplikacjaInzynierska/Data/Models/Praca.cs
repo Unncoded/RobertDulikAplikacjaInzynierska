@@ -12,7 +12,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
         public bool Zaliczenie { get; set; }
         public bool Nowosci { get; set; }
         public int PromotorId { get; set; }
-        // Relacje
         public Student Student { get; set; } = null!;
         public Promotor Promotor { get; set; } = null!;
         public ICollection<WersjaPracy> Wersje { get; set; }

@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RobertDulikAplikacjaInzynierska.Pages.promotor.student
+namespace RobertDulikAplikacjaInzynierska.Pages.promotor
 {
-    public class IndexModel : PageModel
+    public class aktualnosciModel : PageModel
     {
         public void OnGet()
         {

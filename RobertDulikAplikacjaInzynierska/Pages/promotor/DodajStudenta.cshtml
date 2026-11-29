@@ -1,0 +1,42 @@
+﻿@page
+@model RobertDulikAplikacjaInzynierska.Pages.promotor.DodajStudentaModel
+@{
+}
+<head>
+	<h2>Dodaj studenta</h2>
+</head>
+<body>
+    <form method="post">
+
+        <div>
+            <label asp-for="Student.Imie">Imię studenta</label>
+            <input asp-for="Student.Imie" />
+            <span asp-validation-for="Student.Imie"></span>
+        </div>
+
+        <div>
+            <label asp-for="Student.Nazwisko">Nazwisko studenta</label>
+            <input asp-for="Student.Nazwisko" />
+            <span asp-validation-for="Student.Nazwisko"></span>
+        </div>
+
+        <div>
+            <label asp-for="Student.Indeks">Indeks</label>
+            <input asp-for="Student.Indeks" />
+            <span asp-validation-for="Student.Indeks"></span>
+        </div>
+
+        <div>
+            <label asp-for="Student.Mail">Mail</label>
+            <input asp-for="Student.Mail" />
+        </div>
+
+        <div>
+            <label asp-for="Student.Praca">Tytuł pracy dyplomowej</label>
+            <input asp-for="Student.Praca" />
+        </div>
+
+        <button type="submit">Dodaj studenta</button>
+
+    </form>
+</body>
