@@ -19,7 +19,18 @@ namespace RobertDulikAplikacjaInzynierska.Services
 
         public async Task DodajStudenta(Student student)
         {
-            _context.Studenci.Add(student); //tak wyglada dodawanie studenta do bazy danych
+            Student NowyStudent = student;
+            Praca NowaPraca = new Praca
+            {
+                Student = NowyStudent,
+                Tytul = student.TytulPracy,
+                IndeksStudenta = student.Indeks,
+                // dodac promotora jak zrobimy logowanie
+            };
+
+
+            _context.Studenci.Add(NowyStudent); //tak wyglada dodawanie studenta do bazy danych
+            _context.Prace.Add(NowaPraca);
 
             await _context.SaveChangesAsync(); //oczekiwanie aż freamework zrobi swoje
         }
@@ -28,6 +39,11 @@ namespace RobertDulikAplikacjaInzynierska.Services
         {
             var studenci = await _context.Studenci.ToListAsync(); //pobranie studentów z bazy danych
             return studenci;
+        }
+
+        public async Task<Student> PobierzStudenta(string indeks) //jeden student
+        {
+            return await _context.Studenci.Include(s => s.Praca).FirstAsync(s => s.Indeks == indeks);
         }
     }
 }

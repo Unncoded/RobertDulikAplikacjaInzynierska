@@ -1,13 +1,29 @@
 ﻿@page
 @model RobertDulikAplikacjaInzynierska.Pages.promotor.studenciModel
-@{
-}
 
-@foreach (var student in Model.Studenci)
-{
-	<div>
-		<p>@student.Imie @student.Nazwisko</p>
-		<p>Numer indeksu: @student.Indeks</p>
-		<p>Email: @student.Mail</p>
-	</div>
-}
+<h2>Lista studentów</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Imię</th>
+            <th>Nazwisko</th>
+            <th>Indeks</th>
+            <th>Tytuł pracy</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model.Studenci)
+        {
+            <tr>
+                <td>@student.Imie</td>
+                <td>@student.Nazwisko</td>
+                <td>@student.Indeks</td>
+                <td>@student.TytulPracy</td>
+                <td>
+                    <a asp-page="/promotor/student" asp-route-indeks="@student.Indeks"class="btn btn-primary"> Otwórz</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -2,9 +2,10 @@
 
 namespace RobertDulikAplikacjaInzynierska.Services.Interfaces
 {
-    public interface IStudentService //nienaturalne bardzo ale poprawne wzorce muszą być
+    public interface IStudentService //nienaturalne ale poprawne wzorce muszą być
     {
         Task DodajStudenta(Student student);
         Task<List<Student>> PobierzStudentow();
+        Task<Student> PobierzStudenta(string indeks);
     }
 }

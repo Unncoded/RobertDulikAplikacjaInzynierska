@@ -25,7 +25,7 @@ namespace RobertDulikAplikacjaInzynierska.Pages.promotor
             if (!ModelState.IsValid)
                 return Page();
             await _studentService.DodajStudenta(Student);
-            return RedirectToPage("/Promotor/Studenci");
+            return RedirectToPage("/promotor/studenci");
         }
     }
 }

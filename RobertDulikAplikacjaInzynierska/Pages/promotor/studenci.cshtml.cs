@@ -14,10 +14,9 @@ namespace RobertDulikAplikacjaInzynierska.Pages.promotor
         {
             _studentService = studentService;
         }
-        public List<Student> OnGetAsync()
+        public async Task OnGetAsync()
         {
-            Studenci = _studentService.PobierzStudentow().Result; //pobranie studentów z bazy danych
-            return Studenci;
+            Studenci = await _studentService.PobierzStudentow(); //mogło pochodzić z autosugestii copilota
         }
     }
 }

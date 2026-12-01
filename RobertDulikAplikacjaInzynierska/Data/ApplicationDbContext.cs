@@ -3,7 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using RobertDulikAplikacjaInzynierska.Data.Models;
 
 //brałem udział w projekcie z tym frameworkiem więc nie jest to AI
-public class ApplicationDbContext : DbContext
+using Microsoft.AspNetCore.Identity;
+public class ApplicationDbContext : IdentityDbContext<IdentityUser>
 {
     public ApplicationDbContext(
         DbContextOptions<ApplicationDbContext> options)

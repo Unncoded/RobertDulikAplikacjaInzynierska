@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 namespace RobertDulikAplikacjaInzynierska.Data.Models
 {
     public class Praca
@@ -7,10 +8,10 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
         [Required]
         public string IndeksStudenta { get; set; } = string.Empty;
         [Required]
-        public string Tytul { get; set; } = string.Empty;
-        public decimal? Ocena { get; set; }
-        public bool Zaliczenie { get; set; }
-        public bool Nowosci { get; set; }
+        public string Tytul { get; set; } = "Praca bez tytułu";
+        public decimal? Ocena { get; set; } = 2;
+        public bool Zaliczenie { get; set; } = false;
+        public bool Nowosci { get; set; } = false;
         public int PromotorId { get; set; }
         public Student Student { get; set; } = null!;
         public Promotor Promotor { get; set; } = null!;
