@@ -6,6 +6,7 @@ namespace RobertDulikAplikacjaInzynierska.Services.Interfaces
     {
         Task DodajStudenta(Student student);
         Task<List<Student>> PobierzStudentow();
-        Task<Student> PobierzStudenta(string indeks);
+        Task<Student?> PobierzStudenta(string indeks);
+        Task DodajWersje(WersjaPracy wersja, string indeks);
     }
 }

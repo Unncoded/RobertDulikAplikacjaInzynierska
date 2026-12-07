@@ -10,7 +10,7 @@ namespace RobertDulikAplikacjaInzynierska.Pages.promotor
         private IStudentService _studentService;
 
         [BindProperty]
-        public Student Student { get; set; } = new();
+        public Student Student { get; set; } = new Student();
         public DodajStudentaModel(IStudentService studentService) //musimy podłączyć service, normalne 
         {
             _studentService = studentService;
