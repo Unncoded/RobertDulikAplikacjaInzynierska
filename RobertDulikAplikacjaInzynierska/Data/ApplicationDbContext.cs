@@ -21,7 +21,10 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
+        modelBuilder.Entity<Promotor>().HasData
+        (
+            new Promotor {Id = 1,Imie = "Nieprzypisany",Nazwisko = "Promotor",Mail = null}
+        );
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Student)
             .WithOne(s => s.Praca)

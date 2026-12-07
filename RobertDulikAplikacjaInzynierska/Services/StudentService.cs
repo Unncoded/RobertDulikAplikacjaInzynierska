@@ -25,6 +25,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 Student = NowyStudent,
                 Tytul = student.TytulPracy,
                 IndeksStudenta = student.Indeks,
+                PromotorId = 1
                 // dodac promotora jak zrobimy logowanie
             };
             NowyStudent.Praca = NowaPraca;
@@ -39,16 +40,17 @@ namespace RobertDulikAplikacjaInzynierska.Services
             _context.Prace.Add(NowaPraca);
             _context.WersjePracy.Add(PierwszaWersja);
 
-            await _context.SaveChangesAsync(); //oczekiwanie aż freamework zrobi swoje
+            await _context.SaveChangesAsync(); //oczekiwanie aż framework zrobi swoje
         }
 
+        // coś takiego nawet ja umiem napisać naturalnie
         public async Task<List<Student>> PobierzStudentow()
         {
             var studenci = await _context.Studenci.ToListAsync(); //pobranie studentów z bazy danych
             return studenci;
         }
 
-        public async Task<Student?> PobierzStudenta(string indeks) //jeden student
+        public async Task<Student?> PobierzStudenta(string indeks) //jeden student //Wbudowany copilot dołożył inlcude prac i wersji
         {
             return await _context.Studenci
                 .Include(s => s.Praca)
@@ -56,7 +58,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 .FirstOrDefaultAsync(s => s.Indeks == indeks);
         }
 
-        public async Task DodajWersje(WersjaPracy wersja, string indeks)
+        public async Task DodajWersje(WersjaPracy wersja, string indeks) //wbudowany copilot naprawił połączenia bazy
         {
             var student = await _context.Studenci
                 .Include(s => s.Praca)
@@ -77,6 +79,13 @@ namespace RobertDulikAplikacjaInzynierska.Services
 
             _context.WersjePracy.Add(wersja);
             await _context.SaveChangesAsync();
+        }
+
+        //https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0
+        public async Task<WersjaPracy?> PobierzWersje(int id)
+        {
+           var wersja = await _context.WersjePracy.FirstOrDefaultAsync(w => w.Id == id);
+            return wersja;
         }
     }
 }
