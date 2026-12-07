@@ -13,7 +13,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
 
         public string? Mail { get; set; }
 
-        public ICollection<Praca> Prace { get; set; }
+       public ICollection<Praca> Prace { get; set; }
             = new List<Praca>();
     }
 }

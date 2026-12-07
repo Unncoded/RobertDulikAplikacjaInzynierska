@@ -318,6 +318,14 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Promotorzy");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Imie = "Nieprzypisany",
+                            Nazwisko = "Promotor"
+                        });
                 });
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Student", b =>
@@ -357,6 +365,10 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<DateTime>("DataWprowadzenia")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("NazwaPliku")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("NumerWersji")
                         .HasColumnType("int");
 
@@ -366,6 +378,10 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     b.Property<int>("PracaId")
                         .HasColumnType("int");
+
+                    b.Property<string>("TypPliku")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
