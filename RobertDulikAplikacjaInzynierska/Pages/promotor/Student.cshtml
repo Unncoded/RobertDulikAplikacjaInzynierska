@@ -3,5 +3,26 @@
 @{
 }
 
-<h2>Student @Model.Student.Imie @Model.Student.Nazwisko @Model.Student.Indeks</h2>
+<h2>Student @Model.Student.Imie @Model.Student.Nazwisko | o indeksie @Model.Student.Indeks</h2>
 <h2>Praca Dyplomowa: @Model.Student.TytulPracy</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <div>
+        <label asp-for="Plik">Dołącz plik wersji nr @Model.NumerNowejWersji</label>
+        <input asp-for="Plik" type="file" />
+        <span asp-validation-for="Plik"></span>
+    </div>
+    <div>
+        <button type="submit">Dodaj wersję pracy</button>
+    </div>
+</form>
+
+@if (Model.Student.Praca is not null)
+{
+    @foreach (var wersja in Model.Student.Praca.Wersje)
+    {
+        <div>
+            <p>Wersja @wersja.NumerWersji z dnia @wersja.DataWprowadzenia</p>
+        </div>
+    }
+}

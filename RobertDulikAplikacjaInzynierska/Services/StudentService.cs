@@ -27,10 +27,17 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 IndeksStudenta = student.Indeks,
                 // dodac promotora jak zrobimy logowanie
             };
-
+            NowyStudent.Praca = NowaPraca;
+            WersjaPracy PierwszaWersja = new WersjaPracy
+            {
+                NumerWersji = 1,
+                CzyPromotorWidzial = false,
+                Praca = NowaPraca
+            };
 
             _context.Studenci.Add(NowyStudent); //tak wyglada dodawanie studenta do bazy danych
             _context.Prace.Add(NowaPraca);
+            _context.WersjePracy.Add(PierwszaWersja);
 
             await _context.SaveChangesAsync(); //oczekiwanie aż freamework zrobi swoje
         }
@@ -41,9 +48,35 @@ namespace RobertDulikAplikacjaInzynierska.Services
             return studenci;
         }
 
-        public async Task<Student> PobierzStudenta(string indeks) //jeden student
+        public async Task<Student?> PobierzStudenta(string indeks) //jeden student
         {
-            return await _context.Studenci.Include(s => s.Praca).FirstAsync(s => s.Indeks == indeks);
+            return await _context.Studenci
+                .Include(s => s.Praca)
+                .ThenInclude(p => p!.Wersje)
+                .FirstOrDefaultAsync(s => s.Indeks == indeks);
+        }
+
+        public async Task DodajWersje(WersjaPracy wersja, string indeks)
+        {
+            var student = await _context.Studenci
+                .Include(s => s.Praca)
+                .ThenInclude(p => p!.Wersje)
+                .FirstOrDefaultAsync(s => s.Indeks == indeks);
+            if (student?.Praca is null)
+            {
+                throw new InvalidOperationException($"Nie znaleziono pracy studenta o indeksie {indeks}.");
+            }
+
+            wersja.Praca = student.Praca;
+            wersja.PracaId = student.Praca.Id;
+            wersja.NumerWersji = student.Praca.Wersje.Count == 0
+                ? 1
+                : student.Praca.Wersje.Max(w => w.NumerWersji) + 1;
+            wersja.DataWprowadzenia = DateTime.Today;
+            wersja.CzyPromotorWidzial = false;
+
+            _context.WersjePracy.Add(wersja);
+            await _context.SaveChangesAsync();
         }
     }
 }
