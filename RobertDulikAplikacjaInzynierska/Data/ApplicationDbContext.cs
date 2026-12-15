@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-using RobertDulikAplikacjaInzynierska.Data.Models;
-
-//brałem udział w projekcie z tym frameworkiem więc nie jest to AI
+﻿//brałem udział w projekcie z tym frameworkiem więc nie jest to AI
 using Microsoft.AspNetCore.Identity;
-public class ApplicationDbContext : IdentityDbContext<IdentityUser>
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using RobertDulikAplikacjaInzynierska.Data;
+using RobertDulikAplikacjaInzynierska.Data.Models;
+public class ApplicationDbContext : IdentityDbContext<ApplicationUser> //12.12.2026 wbudowany copilot znalazł tą linijkę do zmiany core identity
 {
     public ApplicationDbContext(
         DbContextOptions<ApplicationDbContext> options)
@@ -23,7 +23,7 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Promotor>().HasData
         (
-            new Promotor {Id = 1,Imie = "Nieprzypisany",Nazwisko = "Promotor",Mail = null}
+            new Promotor {Id = 99999,Imie = "Nieprzypisany",Nazwisko = "Promotor",Mail = null}
         );
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Student)

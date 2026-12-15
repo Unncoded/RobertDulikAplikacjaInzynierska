@@ -11,6 +11,7 @@ namespace RobertDulikAplikacjaInzynierska.Pages.promotor
         public Student? Student { get; set; }
         [BindProperty]
         public IFormFile? Plik { get; set; }
+        public string? KomentarzTemp { get; set; }
         public int NumerNowejWersji => (Student?.Praca?.Wersje.Count ?? 0) + 1;
         public WersjaPracy? wersjaTemp = null;
 
@@ -58,6 +59,15 @@ namespace RobertDulikAplikacjaInzynierska.Pages.promotor
                 return File(wersja.Plik, wersja.TypPliku, wersja.NazwaPliku);
             }
             else return null;
+        }
+
+        public async Task<IActionResult> OnPostKomentarzAsync(int id)
+        {
+            if (KomentarzTemp != null)
+            {
+                await _studentService.DodajKomentarzWersji(id, KomentarzTemp);
+            }
+            return Page();
         }
     }
 }

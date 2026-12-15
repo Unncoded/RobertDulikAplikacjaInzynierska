@@ -9,7 +9,7 @@
         public string Zawartosc { get; set; } = string.Empty;
 
         public DateTime DataWprowadzenia { get; set; }
-            = DateTime.UtcNow;
+            = DateTime.Now;
 
         public int? PromotorId { get; set; }
 

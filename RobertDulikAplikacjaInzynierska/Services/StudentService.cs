@@ -55,6 +55,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
             return await _context.Studenci
                 .Include(s => s.Praca)
                 .ThenInclude(p => p!.Wersje)
+                .ThenInclude(k => k.Komentarze)
                 .FirstOrDefaultAsync(s => s.Indeks == indeks);
         }
 
@@ -74,7 +75,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
             wersja.NumerWersji = student.Praca.Wersje.Count == 0
                 ? 1
                 : student.Praca.Wersje.Max(w => w.NumerWersji) + 1;
-            wersja.DataWprowadzenia = DateTime.Today;
+            wersja.DataWprowadzenia = DateTime.Now;
             wersja.CzyPromotorWidzial = false;
 
             _context.WersjePracy.Add(wersja);
@@ -86,6 +87,19 @@ namespace RobertDulikAplikacjaInzynierska.Services
         {
            var wersja = await _context.WersjePracy.FirstOrDefaultAsync(w => w.Id == id);
             return wersja;
+        }
+
+        public async Task DodajKomentarzWersji(int id, string kontent)
+        {
+            WersjaPracy wersja = await _context.WersjePracy.Include(i => i.Komentarze).FirstOrDefaultAsync(i => i.Id == id);
+            var NowyKomentarz = new Komentarz
+            {
+                WersjaPracy = wersja,
+                WersjaPracyId = id,
+                Zawartosc = kontent
+                //dane uzytkownika dodam jak zrobie logowanie
+            };
+
         }
     }
 }
