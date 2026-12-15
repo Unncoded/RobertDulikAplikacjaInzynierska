@@ -3,8 +3,8 @@
 @{
 }
 
-<h2>Student @Model.Student.Imie @Model.Student.Nazwisko | o indeksie @Model.Student.Indeks</h2>
-<h2>Praca Dyplomowa: @Model.Student.TytulPracy</h2>
+<h2>Student @Model.Student?.Imie @Model.Student?.Nazwisko | o indeksie @Model.Student?.Indeks</h2>
+<h2>Praca Dyplomowa: @Model.Student?.TytulPracy</h2>
 
 <form method="post" enctype="multipart/form-data">
     <div>
@@ -17,12 +17,41 @@
     </div>
 </form>
 
-@if (Model.Student.Praca is not null)
+
+@if (Model.Student?.Praca is not null) //wbrew reszcie zmian z commita 7.12.2026 godz 10, to było pisane ręcznie https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0
 {
     @foreach (var wersja in Model.Student.Praca.Wersje)
     {
         <div>
             <p>Wersja @wersja.NumerWersji z dnia @wersja.DataWprowadzenia</p>
+            <a asp-page-handler="Pobierz" asp-route-id="@wersja.Id"> Pobierz pliki!</a>
         </div>
-    }
+        // 11.12.2026 pisane samemu
+        <form method="post" asp-page-handler="Komentarz" asp-route-id="@wersja.Id"> 
+            <label asp-for="KomentarzTemp">Komentujesz dla wersji @wersja.NumerWersji</label>
+            <input asp-for="KomentarzTemp" type="text" />
+            <span asp-validation-for="KomentarzTemp"></span>
+            <button type="submit">Dodaj komentarz</button>
+        </form>
+        @if (wersja.Komentarze.Count <= 0)
+        {
+            <p>Jeszcze nie ma komentarzy</p>
+        }
+        @if (wersja.Komentarze.Count > 0)
+        {
+            @foreach (var komentarz in wersja.Komentarze)
+            {
+                @if (komentarz.IndeksStudenta == string.Empty)
+                {
+                    <p>Użytkownik @komentarz.Promotor?.Imie? @komentarz.Promotor?.Nazwisko? o @komentarz.DataWprowadzenia?</p>
+                    <p>@komentarz.Zawartosc?</p>
+                };
+                @if (komentarz.PromotorId == null)
+                {
+                    <p>Użytkownik @komentarz.Student?.Imie? @komentarz.Student?.Nazwisko? o @komentarz.DataWprowadzenia?</p>
+                    <p>@komentarz.Zawartosc?</p>
+                };
+            }
+        }
+}
 }
