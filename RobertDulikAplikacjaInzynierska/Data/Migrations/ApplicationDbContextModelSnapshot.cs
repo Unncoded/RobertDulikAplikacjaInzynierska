@@ -177,6 +177,9 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("IdProm")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Indeks")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -253,8 +256,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<string>("IndeksStudenta")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int?>("PromotorId")
-                        .HasColumnType("int");
+                    b.Property<string>("PromotorId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("WersjaPracyId")
                         .HasColumnType("int");
@@ -292,8 +295,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<decimal?>("Ocena")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("PromotorId")
-                        .HasColumnType("int");
+                    b.Property<string>("PromotorId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Tytul")
                         .IsRequired()
@@ -314,11 +317,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Promotor", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Imie")
                         .IsRequired()
@@ -338,8 +338,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            Imie = "Nieprzypisany",
+                            Id = "placeholder",
+                            Imie = "Testowy",
                             Nazwisko = "Promotor"
                         });
                 });
@@ -491,9 +491,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     b.HasOne("RobertDulikAplikacjaInzynierska.Data.Models.Promotor", "Promotor")
                         .WithMany("Prace")
-                        .HasForeignKey("PromotorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("PromotorId");
 
                     b.Navigation("Promotor");
 

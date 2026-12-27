@@ -5,7 +5,7 @@
 namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class _7122026 : Migration
+    public partial class _27127 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -13,7 +13,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
             migrationBuilder.InsertData(
                 table: "Promotorzy",
                 columns: new[] { "Id", "Imie", "Mail", "Nazwisko" },
-                values: new object[] { 1, "Nieprzypisany", null, "Promotor" });
+                values: new object[] { "placeholder", "Testowy", null, "Promotor" });
         }
 
         /// <inheritdoc />
@@ -22,7 +22,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
             migrationBuilder.DeleteData(
                 table: "Promotorzy",
                 keyColumn: "Id",
-                keyValue: 1);
+                keyValue: "placeholder");
         }
     }
 }

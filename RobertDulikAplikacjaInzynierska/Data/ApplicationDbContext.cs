@@ -20,11 +20,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser> //12.12.2
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Promotor>().HasData(new Promotor { Id = "placeholder", Imie = "Testowy", Nazwisko = "Promotor", Mail = null }); //placeholder dla nowo utworzonych, bezpańskich studenów
         base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<Promotor>().HasData
-        (
-            new Promotor {Id = 99999,Imie = "Nieprzypisany",Nazwisko = "Promotor",Mail = null}
-        );
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Student)
             .WithOne(s => s.Praca)

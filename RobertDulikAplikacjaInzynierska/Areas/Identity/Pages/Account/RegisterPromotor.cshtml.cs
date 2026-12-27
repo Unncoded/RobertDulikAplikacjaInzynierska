@@ -7,6 +7,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using RobertDulikAplikacjaInzynierska.Data;
+using RobertDulikAplikacjaInzynierska.Data.Models;
+using RobertDulikAplikacjaInzynierska.Services;
+using RobertDulikAplikacjaInzynierska.Services.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -28,13 +31,15 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly IPromotorService _promotorService;
 
         public RegisterPromotorModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            IPromotorService promotorService)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -42,6 +47,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _promotorService = promotorService;
         }
 
         /// <summary>
@@ -95,14 +101,14 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             [DataType(DataType.Password)]
             [Display(Name = "Confirm password")]
             [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
-            public string? ConfirmPassword { get; set; }
+            public string ConfirmPassword { get; set; }
 
             [Required]
             [Display(Name = "Imie")]
-            public string? Name { get; set; }
+            public string Name { get; set; }
             [Required]
             [Display(Name = "Nazwisko")]
-            public string? Surname { get; set; }
+            public string Surname { get; set; }
 
         }
 
@@ -122,7 +128,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                 var user = CreateUser();
                 user.Name = Input.Name;
                 user.Surname = Input.Surname;
-                await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
+                await _userStore.SetUserNameAsync(user, Input.Name, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
@@ -131,6 +137,11 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                     _logger.LogInformation("User created a new account with password.");
 
                     var userId = await _userManager.GetUserIdAsync(user);
+
+                    if (await _promotorService.PobierzPromotora(userId) == null)
+                    {
+                        Promotor temp = new Promotor { Imie = Input.Name, Id = userId };
+                    }
                     //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
                     var callbackUrl = Url.Page(
@@ -142,11 +153,11 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                     //await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
                     //$"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
-                    if (_userManager.Options.SignIn.RequireConfirmedAccount)
+                    /*if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
                         return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl = returnUrl });
                     }
-                    else
+                    else*/
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
                         return LocalRedirect(returnUrl);

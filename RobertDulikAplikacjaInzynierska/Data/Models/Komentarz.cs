@@ -11,7 +11,7 @@
         public DateTime DataWprowadzenia { get; set; }
             = DateTime.Now;
 
-        public int? PromotorId { get; set; }
+        public string? PromotorId { get; set; }
 
         public string? IndeksStudenta { get; set; }
 

@@ -3,7 +3,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
 {
     public class Promotor
     {
-        public int Id { get; set; }
+        [Required]
+        public string Id { get; set; } = String.Empty;
         [Required]
         public string Imie { get; set; } = string.Empty;
         [Required]

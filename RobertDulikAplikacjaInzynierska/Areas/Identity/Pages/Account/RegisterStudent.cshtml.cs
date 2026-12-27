@@ -15,6 +15,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using RobertDulikAplikacjaInzynierska.Data;
+using RobertDulikAplikacjaInzynierska.Data.Models;
+using RobertDulikAplikacjaInzynierska.Services;
+using RobertDulikAplikacjaInzynierska.Services.Interfaces;
 
 //UWAGA: WIEKSZOSC STRONY POCHODZI Z OFIJALNEGO SZKIELETU ASP.NET IDENTITY, ZERO AI
 namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
@@ -27,13 +30,16 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly IStudentService _studentService;
 
         public RegisterStudentModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            IStudentService studentservice)
+
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -41,6 +47,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _studentService = studentservice;
         }
 
         /// <summary>
@@ -98,13 +105,14 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
 
             [Required]
             [Display(Name = "Imie")]
-            public string? Name { get; set; }
+            public string Name { get; set; }
             [Required]
             [Display(Name = "Nazwisko")]
-            public string? Surname { get; set; }
+            public string Surname { get; set; }
             [Display(Name = "Indeks")]
-            public string? Indeks { get; set; }
-
+            public string Indeks { get; set; }
+            [Display(Name = "Tytul pracy")]
+            public string TytulPraca { get; set; }
         }
 
 
@@ -124,14 +132,19 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                 user.Indeks = Input.Indeks;
                 user.Name = Input.Name;
                 user.Surname = Input.Surname;
-                await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
+                //16.12 jeśli nie ma studenta o tym indeksie, dodaj nowego
+                if (await _studentService.PobierzStudenta(Input.Indeks) == null) 
+                {
+                    Student temp = new Student { Indeks = Input.Indeks, Imie = Input.Name, Nazwisko = Input.Surname, Mail = Input.Email, TytulPracy = Input.TytulPraca };
+                    await _studentService.DodajStudenta(temp);
+                }
+                await _userStore.SetUserNameAsync(user, Input.Name, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
                 {
                     await _userManager.AddToRoleAsync(user, "student");
                     _logger.LogInformation("User created a new account with password.");
-
                     var userId = await _userManager.GetUserIdAsync(user);
                     //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));

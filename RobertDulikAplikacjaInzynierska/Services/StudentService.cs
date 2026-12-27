@@ -17,7 +17,30 @@ namespace RobertDulikAplikacjaInzynierska.Services
             _context = context;
         }
 
-        public async Task DodajStudenta(Student student)
+        public async Task DodajStudenta(Student student) //wersja studenta jeszcze bez promotora
+        {
+            Student NowyStudent = student;
+            Praca NowaPraca = new Praca
+            {
+                Student = NowyStudent,
+                Tytul = student.TytulPracy,
+                IndeksStudenta = student.Indeks
+            };
+            NowyStudent.Praca = NowaPraca;
+            WersjaPracy PierwszaWersja = new WersjaPracy
+            {
+                NumerWersji = 1,
+                CzyPromotorWidzial = false,
+                Praca = NowaPraca
+            };
+            _context.Studenci.Add(NowyStudent); //tak wyglada dodawanie studenta do bazy danych
+            _context.Prace.Add(NowaPraca);
+            _context.WersjePracy.Add(PierwszaWersja);
+
+            await _context.SaveChangesAsync(); //oczekiwanie aż framework zrobi swoje
+        }
+
+        public async Task DodajStudenta(Student student, string idpromotora)
         {
             Student NowyStudent = student;
             Praca NowaPraca = new Praca
@@ -25,7 +48,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 Student = NowyStudent,
                 Tytul = student.TytulPracy,
                 IndeksStudenta = student.Indeks,
-                PromotorId = 1
+                PromotorId = idpromotora
                 // dodac promotora jak zrobimy logowanie
             };
             NowyStudent.Praca = NowaPraca;
@@ -34,6 +57,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 NumerWersji = 1,
                 CzyPromotorWidzial = false,
                 Praca = NowaPraca
+
             };
 
             _context.Studenci.Add(NowyStudent); //tak wyglada dodawanie studenta do bazy danych
@@ -50,6 +74,17 @@ namespace RobertDulikAplikacjaInzynierska.Services
             return studenci;
         }
 
+        public async Task<List<Student>> PobierzStudentow(string idpromotora) //studenci danego promotora
+        {
+            var studenci = await _context.Studenci
+                .Include(s => s.Praca)
+                .ThenInclude(p => p!.Wersje)
+                .ThenInclude(w => w.Komentarze)
+                .Where(s => s.Praca != null && s.Praca.PromotorId == idpromotora)
+                .ToListAsync();
+
+            return studenci;
+        }
         public async Task<Student?> PobierzStudenta(string indeks) //jeden student //Wbudowany copilot dołożył inlcude prac i wersji
         {
             return await _context.Studenci
@@ -91,7 +126,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
 
         public async Task DodajKomentarzWersji(int id, string kontent)
         {
-            WersjaPracy wersja = await _context.WersjePracy.Include(i => i.Komentarze).FirstOrDefaultAsync(i => i.Id == id);
+            WersjaPracy? wersja = await _context.WersjePracy.Include(i => i.Komentarze).FirstOrDefaultAsync(i => i.Id == id);
             var NowyKomentarz = new Komentarz
             {
                 WersjaPracy = wersja,
@@ -99,7 +134,22 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 Zawartosc = kontent
                 //dane uzytkownika dodam jak zrobie logowanie
             };
+            await _context.SaveChangesAsync();
 
+        }
+
+        public async Task PrzepiszStudenta(string indeks, string idpromotora)
+        {
+            Student? student = await _context.Studenci
+                .Include(s => s.Praca)
+                .ThenInclude(p => p!.Wersje)
+                .ThenInclude(k => k.Komentarze)
+                .FirstOrDefaultAsync(s => s.Indeks == indeks);
+           student?.Praca?.PromotorId = idpromotora;
+           student?.Praca?.Promotor = await _context.Promotorzy.FirstOrDefaultAsync(p => p.Id == idpromotora);
+           Promotor? promotor = await _context.Promotorzy.Include(p => p.Prace).FirstOrDefaultAsync(p => p.Id == idpromotora);
+           promotor?.Prace.Add(student?.Praca);
+           await _context.SaveChangesAsync();
         }
     }
 }

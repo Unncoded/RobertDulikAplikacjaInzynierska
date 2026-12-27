@@ -12,9 +12,9 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
         public decimal? Ocena { get; set; } = 2;
         public bool Zaliczenie { get; set; } = false;
         public bool Nowosci { get; set; } = false;
-        public int PromotorId { get; set; }
-        public Student Student { get; set; } = null!;
-        public Promotor Promotor { get; set; } = null!;
+        public string? PromotorId { get; set; } = "placeholder";
+        public Student? Student { get; set; }
+        public Promotor? Promotor { get; set; }
         public ICollection<WersjaPracy> Wersje { get; set; }
             = new List<WersjaPracy>();
     }

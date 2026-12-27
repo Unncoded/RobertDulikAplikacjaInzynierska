@@ -23,9 +23,12 @@
                         <ul class="navbar-nav flex-grow-1">
                             @if (SignInManager.IsSignedIn(User))
                             {
+                                var userObject = await UserManager.GetUserAsync(User);
                                 @if (User.IsInRole("student"))
                                 {
-                                    
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-page="/Promotor/Student" asp-route-indeks="@userObject.Indeks">Praca Dyplomowa</a>
+                                </li>
                                 }
                                 @if (User.IsInRole("promotor"))
                                 {
