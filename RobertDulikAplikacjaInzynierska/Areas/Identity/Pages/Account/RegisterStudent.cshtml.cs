@@ -105,14 +105,14 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
 
             [Required]
             [Display(Name = "Imie")]
-            public string Name { get; set; }
+            public string? Name { get; set; }
             [Required]
             [Display(Name = "Nazwisko")]
-            public string Surname { get; set; }
+            public string? Surname { get; set; }
             [Display(Name = "Indeks")]
-            public string Indeks { get; set; }
+            public string? Indeks { get; set; }
             [Display(Name = "Tytul pracy")]
-            public string TytulPraca { get; set; }
+            public string? TytulPraca { get; set; }
         }
 
 
@@ -129,15 +129,11 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             if (ModelState.IsValid)
             {
                 var user = CreateUser();
-                user.Indeks = Input.Indeks;
-                user.Name = Input.Name;
-                user.Surname = Input.Surname;
-                //16.12 jeśli nie ma studenta o tym indeksie, dodaj nowego
-                if (await _studentService.PobierzStudenta(Input.Indeks) == null) 
-                {
-                    Student temp = new Student { Indeks = Input.Indeks, Imie = Input.Name, Nazwisko = Input.Surname, Mail = Input.Email, TytulPracy = Input.TytulPraca };
-                    await _studentService.DodajStudenta(temp);
-                }
+                user?.Indeks = Input.Indeks;
+                user?.Name = Input.Name;
+                user?.Surname = Input.Surname;
+                Student temp = new Student { Indeks = Input.Indeks, Imie = Input.Name, Nazwisko = Input.Surname, Mail = Input.Email, TytulPracy = Input.TytulPraca };
+                await _studentService.DodajStudenta(temp);
                 await _userStore.SetUserNameAsync(user, Input.Name, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);

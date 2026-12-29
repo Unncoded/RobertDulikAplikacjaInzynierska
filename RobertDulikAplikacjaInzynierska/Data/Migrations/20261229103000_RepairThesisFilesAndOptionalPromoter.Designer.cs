@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261227121603_2712-7")]
-    partial class _27127
+    [Migration("20261229103000_RepairThesisFilesAndOptionalPromoter")]
+    partial class RepairThesisFilesAndOptionalPromoter
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -341,7 +341,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "placeholder",
+                            Id = "222222",
                             Imie = "Testowy",
                             Nazwisko = "Promotor"
                         });
@@ -385,21 +385,18 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("NazwaPliku")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("NumerWersji")
                         .HasColumnType("int");
 
                     b.Property<byte[]>("Plik")
-                        .IsRequired()
                         .HasColumnType("varbinary(max)");
 
                     b.Property<int>("PracaId")
                         .HasColumnType("int");
 
                     b.Property<string>("TypPliku")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

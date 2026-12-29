@@ -24,7 +24,8 @@ namespace RobertDulikAplikacjaInzynierska.Services
             {
                 Student = NowyStudent,
                 Tytul = student.TytulPracy,
-                IndeksStudenta = student.Indeks
+                IndeksStudenta = student.Indeks,
+                PromotorId = "222222"
             };
             NowyStudent.Praca = NowaPraca;
             WersjaPracy PierwszaWersja = new WersjaPracy
@@ -57,7 +58,7 @@ namespace RobertDulikAplikacjaInzynierska.Services
                 NumerWersji = 1,
                 CzyPromotorWidzial = false,
                 Praca = NowaPraca
-
+                
             };
 
             _context.Studenci.Add(NowyStudent); //tak wyglada dodawanie studenta do bazy danych

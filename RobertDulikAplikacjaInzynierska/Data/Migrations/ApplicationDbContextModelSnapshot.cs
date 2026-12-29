@@ -181,7 +181,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Indeks")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("LockoutEnabled")
@@ -191,7 +190,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Mail")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -219,7 +217,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Surname")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("TwoFactorEnabled")
@@ -338,7 +335,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "placeholder",
+                            Id = "222222",
                             Imie = "Testowy",
                             Nazwisko = "Promotor"
                         });
@@ -382,21 +379,18 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("NazwaPliku")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("NumerWersji")
                         .HasColumnType("int");
 
                     b.Property<byte[]>("Plik")
-                        .IsRequired()
                         .HasColumnType("varbinary(max)");
 
                     b.Property<int>("PracaId")
                         .HasColumnType("int");
 
                     b.Property<string>("TypPliku")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
