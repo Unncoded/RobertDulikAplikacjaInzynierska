@@ -7,9 +7,10 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
         [Required]
         public int NumerWersji { get; set; }
         public int PracaId { get; set; }
-        public bool CzyPromotorWidzial { get; set; }
+        public bool? CzyPromotorWidzial { get; set; } = false;
+        public DateTime? KiedyPromotorWidzial { get; set; } = null;
         public DateTime DataWprowadzenia { get; set; }
-            = DateTime.UtcNow;
+            = DateTime.Now;
         public byte[]? Plik { get; set; } = [];
         public string? NazwaPliku { get; set; } = string.Empty;
         public string? TypPliku { get; set; } = string.Empty;

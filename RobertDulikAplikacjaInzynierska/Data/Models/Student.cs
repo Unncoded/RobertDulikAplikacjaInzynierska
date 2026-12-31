@@ -10,6 +10,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Models
         public string? Nazwisko { get; set; }
         public string? Mail { get; set; }
         public string? TytulPracy { get; set; } = string.Empty;
-        public Praca? Praca { get; set; }
+        public List<Praca>? Prace { get; set; } = new List<Praca>(); //od 31.12.2026 student może mieć wiele prac, więc zmieniono na listę
     }
 }

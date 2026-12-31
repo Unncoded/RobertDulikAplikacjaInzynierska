@@ -113,6 +113,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             public string? Indeks { get; set; }
             [Display(Name = "Tytul pracy")]
             public string? TytulPraca { get; set; }
+            public string? StopienPracy { get; set; }
         }
 
 
@@ -132,9 +133,17 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                 user?.Indeks = Input.Indeks;
                 user?.Name = Input.Name;
                 user?.Surname = Input.Surname;
-                Student temp = new Student { Indeks = Input.Indeks, Imie = Input.Name, Nazwisko = Input.Surname, Mail = Input.Email, TytulPracy = Input.TytulPraca };
-                await _studentService.DodajStudenta(temp);
-                await _userStore.SetUserNameAsync(user, Input.Name, CancellationToken.None);
+                Student? template = await _studentService.PobierzStudenta(user?.Indeks);
+                if (template == null)
+                {
+                    Student temp = new Student { Indeks = Input.Indeks, Imie = Input.Name, Nazwisko = Input.Surname, Mail = Input.Email};
+                    await _studentService.DodajStudenta(temp, Input.TytulPraca, Input.StopienPracy);
+                }
+                else
+                {
+
+                }
+                await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
@@ -159,7 +168,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                     }
                     else
                     {
-                        await _signInManager.SignInAsync(user, isPersistent: false);
+                        await _signInManager.SignInAsync(user, isPersistent: true);
                         return LocalRedirect(returnUrl);
                     }
                 }

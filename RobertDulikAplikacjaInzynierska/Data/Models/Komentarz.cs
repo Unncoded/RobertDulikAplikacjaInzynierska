@@ -20,5 +20,6 @@
         public Promotor? Promotor { get; set; }
 
         public Student? Student { get; set; }
+        public string? RolaPiszacego { get; set; }
     }
 }

@@ -11,16 +11,27 @@ namespace RobertDulikAplikacjaInzynierska.Pages.promotor
     {
         private IStudentService _studentService;
         private UserManager<ApplicationUser> _userManager;
-        public List<Student> Studenci { get; set; } = new List<Student>();
-        public studenciModel(IStudentService studentService, UserManager<ApplicationUser> Manager) //musimy podłączyć service
+        private SignInManager<ApplicationUser> _signInManager;
+        public List<Praca>? prace = new List<Praca>();
+        public Student? student = null;
+        public studenciModel(IStudentService studentService, UserManager<ApplicationUser> Manager, SignInManager<ApplicationUser> signinmanager) //musimy podłączyć service
         {
             _studentService = studentService;
             _userManager = Manager;
+            _signInManager = signinmanager;
         }
         public async Task OnGetAsync()
         {
-            var userdata = await _userManager.GetUserAsync(User);
-            Studenci = await _studentService.PobierzStudentow(userdata.IdProm); //mogło pochodzić z autosugestii copilota
+            if (_signInManager.IsSignedIn(User) && User.IsInRole("promotor"))
+            { 
+                var userdata = await _userManager.GetUserAsync(User);
+                prace = await _studentService.PobierzPracePromotora(userdata.IdProm);
+            }
+            else if (_signInManager.IsSignedIn(User) && User.IsInRole("student"))
+            {
+                var userdata = await _userManager.GetUserAsync(User);
+                student = await _studentService.PobierzStudenta(userdata.Indeks);
+            }
         }
     }
 }

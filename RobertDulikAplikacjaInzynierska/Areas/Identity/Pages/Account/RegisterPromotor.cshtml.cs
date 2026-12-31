@@ -128,20 +128,44 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                 var user = CreateUser();
                 user.Name = Input.Name;
                 user.Surname = Input.Surname;
-                await _userStore.SetUserNameAsync(user, Input.Name, CancellationToken.None);
+                await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
                 {
-                    await _userManager.AddToRoleAsync(user, "promotor");
-                    _logger.LogInformation("User created a new account with password.");
-
                     var userId = await _userManager.GetUserIdAsync(user);
+                    user.IdProm = userId;
+                    var updateResult = await _userManager.UpdateAsync(user);
+                    if (!updateResult.Succeeded)
+                    {
+                        foreach (var error in updateResult.Errors)
+                        {
+                            ModelState.AddModelError(string.Empty, error.Description);
+                        }
+                        return Page();
+                    }
+
+                    var roleResult = await _userManager.AddToRoleAsync(user, "promotor");
+                    if (!roleResult.Succeeded)
+                    {
+                        foreach (var error in roleResult.Errors)
+                        {
+                            ModelState.AddModelError(string.Empty, error.Description);
+                        }
+                        return Page();
+                    }
 
                     if (await _promotorService.PobierzPromotora(userId) == null)
                     {
-                        Promotor temp = new Promotor { Imie = Input.Name, Id = userId };
+                        await _promotorService.DodajPromotora(new Promotor
+                        {
+                            Id = userId,
+                            Imie = Input.Name,
+                            Nazwisko = Input.Surname,
+                            Mail = Input.Email
+                        });
                     }
+                    _logger.LogInformation("User created a new account with password.");
                     //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
                     var callbackUrl = Url.Page(
@@ -159,7 +183,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                     }
                     else*/
                     {
-                        await _signInManager.SignInAsync(user, isPersistent: false);
+                        await _signInManager.SignInAsync(user, isPersistent: true);
                         return LocalRedirect(returnUrl);
                     }
                 }

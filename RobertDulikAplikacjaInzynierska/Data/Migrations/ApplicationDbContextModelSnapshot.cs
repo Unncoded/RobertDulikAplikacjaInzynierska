@@ -256,6 +256,9 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<string>("PromotorId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("RolaPiszacego")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("WersjaPracyId")
                         .HasColumnType("int");
 
@@ -282,18 +285,24 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("DataOstatniejOceny")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("GithubLink")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("IndeksStudenta")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<bool>("Nowosci")
-                        .HasColumnType("bit");
-
-                    b.Property<decimal?>("Ocena")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<float>("Ocena")
+                        .HasColumnType("real");
 
                     b.Property<string>("PromotorId")
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("StopienPracy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Tytul")
                         .IsRequired()
@@ -304,8 +313,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IndeksStudenta")
-                        .IsUnique();
+                    b.HasIndex("IndeksStudenta");
 
                     b.HasIndex("PromotorId");
 
@@ -372,10 +380,13 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("CzyPromotorWidzial")
+                    b.Property<bool?>("CzyPromotorWidzial")
                         .HasColumnType("bit");
 
                     b.Property<DateTime>("DataWprowadzenia")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("KiedyPromotorWidzial")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("NazwaPliku")
@@ -478,8 +489,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Praca", b =>
                 {
                     b.HasOne("RobertDulikAplikacjaInzynierska.Data.Models.Student", "Student")
-                        .WithOne("Praca")
-                        .HasForeignKey("RobertDulikAplikacjaInzynierska.Data.Models.Praca", "IndeksStudenta")
+                        .WithMany("Prace")
+                        .HasForeignKey("IndeksStudenta")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -515,7 +526,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Student", b =>
                 {
-                    b.Navigation("Praca");
+                    b.Navigation("Prace");
                 });
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.WersjaPracy", b =>

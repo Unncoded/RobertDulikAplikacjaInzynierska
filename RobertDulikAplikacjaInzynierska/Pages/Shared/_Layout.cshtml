@@ -27,13 +27,16 @@
                                 @if (User.IsInRole("student"))
                                 {
                                 <li class="nav-item">
-                                    <a class="nav-link text-white" asp-page="/Promotor/Student" asp-route-indeks="@userObject.Indeks">Praca Dyplomowa</a>
+                                    <a class="nav-link text-white" asp-page="/Promotor/Studenci">Prace Dyplomowe</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-area="" asp-page="/Index">Aktualności</a>
                                 </li>
                                 }
                                 @if (User.IsInRole("promotor"))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link text-white" asp-area="" asp-page="/Promotor/Aktualnosci">Aktualności</a>
+                                        <a class="nav-link text-white" asp-area="" asp-page="/Index">Aktualności</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link text-white" asp-area="" asp-page="/Promotor/Studenci">Studenci</a>
@@ -54,12 +57,6 @@
             @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - RobertDulikAplikacjaInzynierska - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

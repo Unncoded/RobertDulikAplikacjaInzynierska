@@ -26,8 +26,12 @@
                 <label asp-for="Input.Indeks">Indeks</label>
             </div>
             <div class="form-floating mb-3">
-                <input asp-for="Input.TytulPraca" class="form-control" autocomplete="praca" aria-required="false" placeholder="Projekt inzynierski" />
+                <input asp-for="Input.TytulPraca" class="form-control" autocomplete="praca" aria-required="false" placeholder="Projekt dyplomowy" />
                 <label asp-for="Input.TytulPraca">Tytuł Pracy</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.StopienPracy" class="form-control" autocomplete="praca" aria-required="false" placeholder="np. Licencjat" />
+                <label asp-for="Input.StopienPracy">Stopień pracy dyplomowej (nie studenta)</label>
             </div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />

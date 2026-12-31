@@ -23,9 +23,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser> //12.12.2
         modelBuilder.Entity<Promotor>().HasData(new Promotor { Id = "222222", Imie = "Testowy", Nazwisko = "Promotor", Mail = null }); //placeholder dla nowo utworzonych, bezpańskich studenów
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Praca>()
-            .HasOne(p => p.Student)
-            .WithOne(s => s.Praca)
-            .HasForeignKey<Praca>(p => p.IndeksStudenta);
+            .HasOne(p => p.Student).
+            WithMany(s => s.Prace).
+            HasForeignKey(p => p.IndeksStudenta);
 
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Promotor)
