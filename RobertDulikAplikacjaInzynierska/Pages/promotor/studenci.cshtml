@@ -1,29 +1,64 @@
 ﻿@page
 @model RobertDulikAplikacjaInzynierska.Pages.promotor.studenciModel
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
 
 <h2>Lista studentów</h2>
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>Imię</th>
-            <th>Nazwisko</th>
-            <th>Indeks</th>
-            <th>Tytuł pracy</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var student in Model.Studenci)
-        {
-            <tr>
-                <td>@student.Imie</td>
-                <td>@student.Nazwisko</td>
-                <td>@student.Indeks</td>
-                <td>@student.TytulPracy</td>
-                <td>
-                    <a asp-page="/promotor/student" asp-route-indeks="@student.Indeks"class="btn btn-primary"> Otwórz</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (SignInManager.IsSignedIn(User))
+{
+    @if (User.IsInRole("promotor"))
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Imię</th>
+                    <th>Nazwisko</th>
+                    <th>Indeks</th>
+                    <th>Tytuł pracy</th>
+                    <th>Stopień pracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var praca in Model.prace)
+                {
+                    <tr>
+                        <td>@praca?.Student?.Imie</td>
+                        <td>@praca?.Student?.Nazwisko</td>
+                        <td>@praca?.Student?.Indeks</td>
+                        <td>@praca?.Tytul</td>
+                        <td>@praca?.StopienPracy</td>
+                        <td>
+                            <a asp-page="/promotor/student" asp-route-idPracy="@praca?.Id" class="btn btn-primary"> Otwórz</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (User.IsInRole("student"))
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tytuł pracy</th>
+                    <th>Stopień pracy</th>
+                    <th>Promotor</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var praca in Model.student.Prace)
+                {
+                    <tr>
+                        <td>@praca?.Tytul</td>
+                        <td>@praca?.StopienPracy</td>
+                        <td></td>
+                        <td>
+                            <a asp-page="/promotor/student" asp-route-idPracy="@praca?.Id" class="btn btn-primary"> Otwórz</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

@@ -2,12 +2,15 @@
 @model RobertDulikAplikacjaInzynierska.Pages.promotor.DodajStudentaModel
 @{
 }
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
 <head>
 	<h2>Dodaj studenta</h2>
 </head>
 <body>
+    @if (SignInManager.IsSignedIn(User) && User.IsInRole("promotor"))
+    {
     <form method="post">
-
         <div>
             <label asp-for="Student.Imie">Imię studenta</label>
             <input asp-for="Student.Imie" />
@@ -32,11 +35,20 @@
         </div>
 
         <div>
-            <label asp-for="Student.TytulPracy">Tytuł pracy dyplomowej</label>
-            <input asp-for="Student.TytulPracy" />
+            <label asp-for="tytulPracy">Tytuł pracy dyplomowej</label>
+            <input asp-for="tytulPracy" />
+        </div>
+        <div>
+            <label asp-for="stopienPracy">Stopień pracy dyplomowej</label>
+            <input asp-for="stopienPracy" />
         </div>
 
         <button type="submit">Dodaj studenta</button>
 
     </form>
+    }
+    else
+    {
+       <h2>Nie masz uprwanień do zawartości!</h2>
+    }
 </body>

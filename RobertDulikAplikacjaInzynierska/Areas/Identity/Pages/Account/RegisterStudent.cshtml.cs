@@ -15,6 +15,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using RobertDulikAplikacjaInzynierska.Data;
+using RobertDulikAplikacjaInzynierska.Data.Models;
+using RobertDulikAplikacjaInzynierska.Services;
+using RobertDulikAplikacjaInzynierska.Services.Interfaces;
 
 //UWAGA: WIEKSZOSC STRONY POCHODZI Z OFIJALNEGO SZKIELETU ASP.NET IDENTITY, ZERO AI
 namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
@@ -27,13 +30,16 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly IStudentService _studentService;
 
         public RegisterStudentModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            IStudentService studentservice)
+
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -41,6 +47,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _studentService = studentservice;
         }
 
         /// <summary>
@@ -104,7 +111,9 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             public string? Surname { get; set; }
             [Display(Name = "Indeks")]
             public string? Indeks { get; set; }
-
+            [Display(Name = "Tytul pracy")]
+            public string? TytulPraca { get; set; }
+            public string? StopienPracy { get; set; }
         }
 
 
@@ -121,9 +130,19 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
             if (ModelState.IsValid)
             {
                 var user = CreateUser();
-                user.Indeks = Input.Indeks;
-                user.Name = Input.Name;
-                user.Surname = Input.Surname;
+                user?.Indeks = Input.Indeks;
+                user?.Name = Input.Name;
+                user?.Surname = Input.Surname;
+                Student? template = await _studentService.PobierzStudenta(user?.Indeks);
+                if (template == null)
+                {
+                    Student temp = new Student { Indeks = Input.Indeks, Imie = Input.Name, Nazwisko = Input.Surname, Mail = Input.Email};
+                    await _studentService.DodajStudenta(temp, Input.TytulPraca, Input.StopienPracy);
+                }
+                else
+                {
+
+                }
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
@@ -131,7 +150,6 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                 {
                     await _userManager.AddToRoleAsync(user, "student");
                     _logger.LogInformation("User created a new account with password.");
-
                     var userId = await _userManager.GetUserIdAsync(user);
                     //var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                     //code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
@@ -150,7 +168,7 @@ namespace RobertDulikAplikacjaInzynierska.Areas.Identity.Pages.Account
                     }
                     else
                     {
-                        await _signInManager.SignInAsync(user, isPersistent: false);
+                        await _signInManager.SignInAsync(user, isPersistent: true);
                         return LocalRedirect(returnUrl);
                     }
                 }

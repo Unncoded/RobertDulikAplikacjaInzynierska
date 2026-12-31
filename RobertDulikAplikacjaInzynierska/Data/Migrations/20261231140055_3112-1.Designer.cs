@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261212085936_testinglogins1")]
-    partial class testinglogins1
+    [Migration("20261231140055_3112-1")]
+    partial class _31121
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -74,71 +74,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetRoleClaims", (string)null);
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex")
-                        .HasFilter("[NormalizedUserName] IS NOT NULL");
-
-                    b.ToTable("AspNetUsers", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -226,6 +161,87 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("IdProm")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Indeks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Mail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Surname")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Komentarz", b =>
                 {
                     b.Property<int>("Id")
@@ -240,8 +256,11 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<string>("IndeksStudenta")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int?>("PromotorId")
-                        .HasColumnType("int");
+                    b.Property<string>("PromotorId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RolaPiszacego")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("WersjaPracyId")
                         .HasColumnType("int");
@@ -269,18 +288,21 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("GithubLink")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("IndeksStudenta")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<bool>("Nowosci")
-                        .HasColumnType("bit");
-
                     b.Property<decimal?>("Ocena")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("PromotorId")
-                        .HasColumnType("int");
+                    b.Property<string>("PromotorId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("StopienPracy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Tytul")
                         .IsRequired()
@@ -291,8 +313,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IndeksStudenta")
-                        .IsUnique();
+                    b.HasIndex("IndeksStudenta");
 
                     b.HasIndex("PromotorId");
 
@@ -301,11 +322,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Promotor", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Imie")
                         .IsRequired()
@@ -325,8 +343,8 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            Imie = "Nieprzypisany",
+                            Id = "222222",
+                            Imie = "Testowy",
                             Nazwisko = "Promotor"
                         });
                 });
@@ -346,9 +364,6 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                     b.Property<string>("Nazwisko")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("TytulPracy")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Indeks");
 
                     b.ToTable("Studenci");
@@ -362,28 +377,28 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("CzyPromotorWidzial")
+                    b.Property<bool?>("CzyPromotorWidzial")
                         .HasColumnType("bit");
 
                     b.Property<DateTime>("DataWprowadzenia")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("KiedyPromotorWidzial")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("NazwaPliku")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("NumerWersji")
                         .HasColumnType("int");
 
                     b.Property<byte[]>("Plik")
-                        .IsRequired()
                         .HasColumnType("varbinary(max)");
 
                     b.Property<int>("PracaId")
                         .HasColumnType("int");
 
                     b.Property<string>("TypPliku")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -405,7 +420,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RobertDulikAplikacjaInzynierska.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -414,7 +429,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RobertDulikAplikacjaInzynierska.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -429,7 +444,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RobertDulikAplikacjaInzynierska.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -438,7 +453,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RobertDulikAplikacjaInzynierska.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -471,16 +486,14 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Praca", b =>
                 {
                     b.HasOne("RobertDulikAplikacjaInzynierska.Data.Models.Student", "Student")
-                        .WithOne("Praca")
-                        .HasForeignKey("RobertDulikAplikacjaInzynierska.Data.Models.Praca", "IndeksStudenta")
+                        .WithMany("Prace")
+                        .HasForeignKey("IndeksStudenta")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("RobertDulikAplikacjaInzynierska.Data.Models.Promotor", "Promotor")
                         .WithMany("Prace")
-                        .HasForeignKey("PromotorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("PromotorId");
 
                     b.Navigation("Promotor");
 
@@ -510,7 +523,7 @@ namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.Student", b =>
                 {
-                    b.Navigation("Praca");
+                    b.Navigation("Prace");
                 });
 
             modelBuilder.Entity("RobertDulikAplikacjaInzynierska.Data.Models.WersjaPracy", b =>

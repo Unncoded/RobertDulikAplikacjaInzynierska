@@ -5,7 +5,7 @@
 namespace RobertDulikAplikacjaInzynierska.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class testinglogins1 : Migration
+    public partial class _29123 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

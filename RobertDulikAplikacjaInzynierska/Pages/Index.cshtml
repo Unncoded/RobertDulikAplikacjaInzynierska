@@ -1,10 +1,79 @@
 ﻿@page
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
 }
-
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1>System wspomagający proces prowadzenia pracy dyplomowych</h1>
 </div>
+
+@if(!SignInManager.IsSignedIn(User))
+{
+    <div>
+        <p>Zaloguj lub zarejestruj się aby uzyskać dalszy dostęp</p>
+    </div>
+}
+@if(SignInManager.IsSignedIn(User))
+{
+    @if(User.IsInRole("promotor"))
+    {
+        @if (Model.wydarzenia.Count == 0)
+        {
+            <div>
+                <p>Brak wydarzeń. Cierpliwości</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var nowinka in Model.wydarzenia)
+            {
+                <hr />
+                @if (nowinka.Typ == "nowa wersja pracy")
+                {
+                    <b>@nowinka.Data</b>
+                    <p>Student @nowinka.Imie @nowinka.Nazwisko przesyła nową wersję pracy @nowinka.TytulPracy</p>
+                    <a asp-page="/promotor/student" asp-route-idPracy="@nowinka.idPracy" class="btn btn-primary"> Otwórz</a>
+                }
+                @if (nowinka.Typ == "nowy komentarz")
+                {
+                    <b>@nowinka.Data</b>
+                    <p>Student @nowinka.Imie @nowinka.Nazwisko zamieszcza komentarz na swojej pracy @nowinka.TytulPracy</p>
+                    <p>@nowinka.Kontent</p>
+                    <a asp-page="/promotor/student" asp-route-idPracy="@nowinka.idPracy" class="btn btn-primary"> Otwórz</a>
+                }
+            }
+        }
+    }
+    @if(User.IsInRole("student"))
+    {
+        @if (Model.wydarzenia.Count == 0)
+        {
+            <div>
+                <p>Brak wydarzeń. Cierpliwości</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var nowinka in Model.wydarzenia)
+            {
+                <hr />
+                @if (nowinka.Typ == "promotor zobaczyl wersje")
+                {
+                        <b>@nowinka.Data</b>
+                        <p>Promotor @nowinka.Imie @nowinka.Nazwisko zaczyna sprawdzanie nowej wersji pracy @nowinka.TytulPracy</p>
+                        <a asp-page="/promotor/student" asp-route-idPracy="@nowinka.idPracy" class="btn btn-primary"> Otwórz</a>
+                }
+                @if (nowinka.Typ == "nowy komentarz od promotora")
+                {
+                   
+                        <b>@nowinka.Data</b>
+                        <p>Promotor @nowinka.Imie @nowinka.Nazwisko zamieszcza komentarz na pracy</p>
+                        <p>@nowinka.Kontent</p>
+                        <a asp-page="/promotor/student" asp-route-idPracy="@nowinka.idPracy" class="btn btn-primary"> Otwórz</a>
+                }
+            }
+        }
+    }
+}

@@ -20,20 +20,18 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser> //12.12.2
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Promotor>().HasData(new Promotor { Id = "222222", Imie = "Testowy", Nazwisko = "Promotor", Mail = null }); //placeholder dla nowo utworzonych, bezpańskich studenów
         base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<Promotor>().HasData
-        (
-            new Promotor {Id = 99999,Imie = "Nieprzypisany",Nazwisko = "Promotor",Mail = null}
-        );
         modelBuilder.Entity<Praca>()
-            .HasOne(p => p.Student)
-            .WithOne(s => s.Praca)
-            .HasForeignKey<Praca>(p => p.IndeksStudenta);
+            .HasOne(p => p.Student).
+            WithMany(s => s.Prace).
+            HasForeignKey(p => p.IndeksStudenta);
 
         modelBuilder.Entity<Praca>()
             .HasOne(p => p.Promotor)
             .WithMany(p => p.Prace)
-            .HasForeignKey(p => p.PromotorId);
+            .HasForeignKey(p => p.PromotorId)
+            .IsRequired(false);
 
         modelBuilder.Entity<WersjaPracy>()
             .HasOne(w => w.Praca)
@@ -48,12 +46,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser> //12.12.2
         modelBuilder.Entity<Komentarz>()
             .HasOne(k => k.Promotor)
             .WithMany()
-            .HasForeignKey(k => k.PromotorId);
+            .HasForeignKey(k => k.PromotorId)
+            .IsRequired(false);
 
         modelBuilder.Entity<Komentarz>()
             .HasOne(k => k.Student)
             .WithMany()
-            .HasForeignKey(k => k.IndeksStudenta);
+            .HasForeignKey(k => k.IndeksStudenta)
+            .IsRequired(false);
 
         modelBuilder.Entity<WersjaPracy>()
             .HasIndex(w => new { w.PracaId, w.NumerWersji })
